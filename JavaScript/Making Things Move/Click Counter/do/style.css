@@ -31,6 +31,16 @@ body {
     color: #475550;
 }
 
+#number {
+    font-weight: bold;
+    font-size: 3em;
+    color: #475550;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    top: 150px;
+}
+
 .button {
     display: flex;
     justify-content: center;
@@ -40,8 +50,6 @@ body {
 
 };
 
-.number {
-    font-weight: bold;
-    font-size: 100px;
-    color: #475550;
+.reset {
+    margin-left: 100px;
 }

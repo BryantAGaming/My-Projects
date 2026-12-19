@@ -13,25 +13,44 @@
     <nav class="title-nav2">
       <p>Pointless Button</p>
     </nav>
-    <div>
-      <p class="number" style="border: 1px solid red;">0</p>
+    <div id="number">
+      <p></p>
     </div>
     <section class="button">
       <div style="position: relative">
-        <div id="button2">
+        <div>
           <img
             src="https://static.wikia.nocookie.net/dumbway2sdie/images/6/6f/RedButton.png/revision/latest?cb=20141202092931"
             alt="A button"
             width="300"
+            id="button2"
           />
+          <img src="../image (8).png" alt="" width="300" id="reset" />
         </div>
       </div>
     </section>
     <script>
-      let countButtonClick = 1;
+      let countButtonClick = 0;
       let button = document.getElementById("button2");
+      let number = document.getElementById("number").firstChild;
+      let reset = document.getElementById("reset");
+      number.textContent = 0;
       button.addEventListener("click", () => {
-        console.log(countButtonClick++);
+        button.animate([{ scale: 1 }, { scale: 1.1 }, { scale: 1 }], {
+          duration: 300,
+          easing: "ease-out",
+        });
+        number.textContent = ++countButtonClick;
+      });
+
+      reset.addEventListener("click", () => {
+        reset.animate([{ rotate: "0deg" }, { rotate: "360deg" }, { rotate: "0deg" }], {
+          duration: 3000,
+          easing: "ease-out",
+          fill: "forwards",
+        });
+        countButtonClick = 0;
+        number.textContent = countButtonClick;
       });
     </script>
   </body>
